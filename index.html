@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Mount Achievers Academy</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #1e2b3c;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* header / nav */
+    .navbar {
+      background: #0d1b2a;
+      color: white;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-placeholder {
+      background: #2a3f5e;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 22px;
+      color: #ffc857;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .brand-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .brand-text span { color: #ffc857; }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #f0f4fa;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: #ffc857;
+      border-bottom-color: #ffc857;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* sections */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #0d1b2a;
+      letter-spacing: -0.5px;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background: #ffc857;
+      display: block;
+      margin-top: 8px;
+      border-radius: 4px;
+    }
+
+    .bg-light {
+      background: #ffffff;
+    }
+    .bg-soft {
+      background: #f2f5fa;
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(145deg, #eef3f9 0%, #dce5ef 100%);
+      padding: 50px 0 60px;
+      border-radius: 0 0 40px 40px;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1 1 380px;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0d1b2a;
+      line-height: 1.2;
+    }
+    .hero-content h1 i {
+      color: #b8860b;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      margin: 20px 0 28px;
+      color: #2c3e50;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #0d1b2a;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 30px;
+    }
+    .hero-stats div {
+      font-weight: 600;
+    }
+    .hero-stats span {
+      display: block;
+      font-size: 1.4rem;
+      color: #b8860b;
+    }
+
+    /* cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-top: 12px;
+    }
+
+    .service-card, .feature-card {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      transition: 0.25s ease;
+      border: 1px solid #edf2f9;
+    }
+    .service-card:hover, .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+      border-color: #ffc857;
+    }
+
+    .service-card i, .feature-card i {
+      font-size: 2.2rem;
+      color: #b8860b;
+      margin-bottom: 12px;
+    }
+    .service-card h4, .feature-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      background: #d9e2ec;
+      height: 120px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      color: #1e2b3c;
+      background: #e5ecf5;
+      border: 2px dashed #b0c6da;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .gallery-item i {
+      margin-right: 8px;
+      color: #b8860b;
+    }
+
+    /* contact & map */
+    .contact-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .contact-form {
+      flex: 1 1 340px;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 30px;
+      border: 1px solid #d0dbe8;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      background: white;
+      transition: 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: #b8860b;
+      box-shadow: 0 0 0 4px rgba(184,134,11,0.1);
+    }
+    .contact-form button {
+      background: #0d1b2a;
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-form button:hover {
+      background: #b8860b;
+      color: #0d1b2a;
+    }
+
+    .contact-info {
+      flex: 1 1 300px;
+      background: white;
+      padding: 32px 28px;
+      border-radius: 32px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #eef3fa;
+    }
+    .contact-info p {
+      margin: 14px 0;
+    }
+    .contact-info i {
+      width: 28px;
+      color: #b8860b;
+    }
+
+    .map-placeholder {
+      background: #d3dfec;
+      border-radius: 32px;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 24px;
+      border: 1px solid #c0d0e0;
+      font-weight: 500;
+    }
+    .map-placeholder i {
+      margin-right: 10px;
+      color: #b8860b;
+    }
+
+    /* footer / legal */
+    .footer {
+      background: #0d1b2a;
+      color: #cfddee;
+      padding: 40px 0 20px;
+      margin-top: 20px;
+    }
+    .footer a {
+      color: #cfddee;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #ffc857;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    .footer h5 {
+      color: white;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+    .footer ul {
+      list-style: none;
+    }
+    .footer ul li {
+      margin-bottom: 8px;
+    }
+    .footer .copyright {
+      border-top: 1px solid #2a3f5e;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* floating action buttons */
+    .float-buttons {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 999;
+    }
+    .float-btn {
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .float-btn.call {
+      background: #1e7b4c;
+    }
+    .float-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* mobile */
+    @media (max-width: 840px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 18px;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .section-title { font-size: 1.7rem; }
+    }
+
+    /* utilities */
+    .mt-2 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 8px; }
+    .text-gold { color: #b8860b; }
+    .fw-600 { font-weight: 600; }
+    .gap-2 { gap: 12px; }
+  </style>
+</head>
+<body>
+  <!-- navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo-area">
+        <div class="logo-placeholder"><i class="fas fa-graduation-cap"></i></div>
+        <div class="brand-text">Mount<span>Achievers</span></div>
+      </div>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Courses</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-star"></i> Since 2020</div>
+        <h1>Build <i>Strong</i> Foundations <br>for Academic Success</h1>
+        <p>Mount Achievers Academy – quality coaching for Class 1st to 12th. Concept clarity, personalized attention, and proven results.</p>
+        <div class="hero-stats">
+          <div><span>1st-12th</span> All classes</div>
+          <div><span>100%</span> Board focus</div>
+          <div><span>+91 9654580519</span> Call now</div>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="#contact" class="hero-badge" style="background:#b8860b;color:#0d1b2a;border-radius:40px;padding:12px 30px;">Get free demo <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div style="flex:1;min-width:200px;text-align:center;">
+        <i class="fas fa-chalkboard-teacher" style="font-size:8rem;color:#b8860b;opacity:0.4;"></i>
+        <p style="font-weight:600;margin-top:10px;">📚 CBSE · State Board</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p style="font-size:1.1rem;max-width:780px;"><strong>Mount Achievers Academy</strong> is a professional coaching institute dedicated to providing quality education for students from Class 1st to 12th under one roof. We focus on building strong academic foundations, improving student confidence, and helping students achieve excellent results in school and board examinations.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:30px;margin-top:30px;">
+        <div style="flex:1;min-width:180px;background:#f2f5fa;padding:24px;border-radius:28px;">
+          <h4><i class="fas fa-bullseye text-gold"></i> Mission</h4>
+          <p>To provide quality education with expert guidance and personalized attention, helping students achieve academic success.</p>
+        </div>
+        <div style="flex:1;min-width:180px;background:#f2f5fa;padding:24px;border-radius:28px;">
+          <h4><i class="fas fa-eye text-gold"></i> Vision</h4>
+          <p>To become a trusted educational institute known for quality teaching, student growth, and excellent results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES / COURSES -->
+  <section id="services" class="bg-soft">
+    <div class="container">
+      <h2 class="section-title">Our Courses & Services</h2>
+      <div class="card-grid">
+        <div class="service-card"><i class="fas fa-book-open"></i><h4>Class 1st–12th</h4><p>All subjects, CBSE & State Board preparation.</p></div>
+        <div class="service-card"><i class="fas fa-calculator"></i><h4>Math & Science</h4><p>Concept-based learning with regular practice.</p></div>
+        <div class="service-card"><i class="fas fa-pencil-alt"></i><h4>English Coaching</h4><p>Grammar, writing & communication skills.</p></div>
+        <div class="service-card"><i class="fas fa-chart-line"></i><h4>Tests & Analysis</h4><p>Regular assessments & performance tracking.</p></div>
+        <div class="service-card"><i class="fas fa-user-graduate"></i><h4>Doubt Sessions</h4><p>Personalized doubt clearing & guidance.</p></div>
+        <div class="service-card"><i class="fas fa-users"></i><h4>Small Batches</h4><p>Individual attention, result-oriented approach.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="card-grid">
+        <div class="feature-card"><i class="fas fa-user-tie"></i><h4>Experienced Teachers</h4><p>Dedicated faculty with years of teaching expertise.</p></div>
+        <div class="feature-card"><i class="fas fa-users-cog"></i><h4>Personal Attention</h4><p>Small batch size ensures every student is guided.</p></div>
+        <div class="feature-card"><i class="fas fa-brain"></i><h4>Concept-Based</h4><p>Focus on clarity and deep understanding.</p></div>
+        <div class="feature-card"><i class="fas fa-tasks"></i><h4>Progress Tracking</h4><p>Regular feedback and performance reports.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="bg-soft">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><i class="fas fa-chalkboard"></i> Classroom</div>
+        <div class="gallery-item"><i class="fas fa-users"></i> Batch</div>
+        <div class="gallery-item"><i class="fas fa-trophy"></i> Achievers</div>
+        <div class="gallery-item"><i class="fas fa-laptop"></i> Digital</div>
+        <div class="gallery-item"><i class="fas fa-flask"></i> Science Lab</div>
+        <div class="gallery-item"><i class="fas fa-book-reader"></i> Library</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + MAP + LEGAL (privacy, terms) -->
+  <section id="contact" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-wrap">
+        <div class="contact-form">
+          <form onsubmit="alert('Thank you! We will get back soon.'); return false;">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email address" required>
+            <input type="tel" placeholder="Phone number">
+            <textarea rows="3" placeholder="Your message..."></textarea>
+            <button type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+          </form>
+          <div style="margin-top:20px;display:flex;gap:20px;flex-wrap:wrap;">
+            <a href="tel:+919654580519" style="background:#0d1b2a;color:white;padding:10px 20px;border-radius:40px;text-decoration:none;"><i class="fas fa-phone-alt"></i> Call +91 9654580519</a>
+            <a href="mailto:mountachievers@gmail.com" style="background:#b8860b;color:#0d1b2a;padding:10px 20px;border-radius:40px;text-decoration:none;"><i class="fas fa-envelope"></i> mountachievers@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> Mount Achievers Academy, Noida, UP - 201009, India</p>
+          <p><i class="fas fa-clock"></i> Mon–Sat: 9:00 AM – 7:00 PM <br> Sunday: closed (on request)</p>
+          <p><i class="fas fa-globe"></i> Domain: (to be finalised)</p>
+          <p><i class="fab fa-facebook"></i> <i class="fab fa-instagram"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-youtube"></i> <span style="opacity:0.6;">(coming soon)</span></p>
+        </div>
+      </div>
+      <!-- Google maps placeholder -->
+      <div class="map-placeholder">
+        <i class="fas fa-map-pin"></i> 📍 Mount Achievers Academy, Noida, Uttar Pradesh - 201009, India
+        <br><span style="font-size:0.8rem;opacity:0.7;">(Google Maps integration – exact location)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY POLICY, TERMS & CONDITIONS, DISCLAIMER (inline) -->
+  <section id="privacy" class="bg-soft">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;">
+        <div style="background:white;padding:24px;border-radius:28px;border:1px solid #edf2f9;">
+          <h4><i class="fas fa-lock text-gold"></i> Privacy Policy</h4>
+          <p style="font-size:0.95rem;">We value your privacy. Any personal information collected via forms or contact is used solely to respond to inquiries and improve our services. We do not share or sell your data.</p>
+        </div>
+        <div style="background:white;padding:24px;border-radius:28px;border:1px solid #edf2f9;">
+          <h4><i class="fas fa-file-contract text-gold"></i> Terms & Conditions</h4>
+          <p style="font-size:0.95rem;">By using this website and our services, you agree to our terms. All content is for informational purposes. We reserve the right to update terms without prior notice.</p>
+        </div>
+        <div style="background:white;padding:24px;border-radius:28px;border:1px solid #edf2f9;">
+          <h4><i class="fas fa-exclamation-triangle text-gold"></i> Disclaimer</h4>
+          <p style="font-size:0.95rem;">Information provided on this site is for general guidance. While we strive for accuracy, we recommend verifying details directly with the academy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER with copyright -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5>Mount Achievers Academy</h5>
+          <p style="font-size:0.9rem;">Noida, Uttar Pradesh - 201009, India</p>
+          <p><i class="fas fa-phone-alt"></i> +91 9654580519</p>
+          <p><i class="fas fa-envelope"></i> mountachievers@gmail.com</p>
+        </div>
+        <div>
+          <h5>Quick links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Courses</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#privacy">Terms & Conditions</a></li>
+            <li><a href="#privacy">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2026 Mount Achievers Academy. All Rights Reserved. MountAchievers Pvt. Ltd.</p>
+        <p style="font-size:0.8rem;opacity:0.6;">Working hours: Mon–Sat 9:00 AM – 7:00 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- floating WhatsApp & Call -->
+  <div class="float-buttons">
+    <a href="https://wa.me/919654580519" class="float-btn" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+919654580519" class="float-btn call" aria-label="Call"><i class="fas fa-phone-alt"></i></a>
+  </div>
+
+  <!-- mobile hamburger -->
+  <script>
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    // close on link click (mobile)
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
